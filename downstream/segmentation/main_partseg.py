@@ -150,7 +150,7 @@ def train(rank):
 
     if args.scheduler == 'Cos':
         io.cprint(get_time() + 'Use Cos')
-        scheduler = CosineAnnealingLR(opt, args.epochs, eta_min=args.lr if args.use_sgd else args.lr / 100)
+        scheduler = CosineAnnealingLR(opt, args.epoch, eta_min=args.lr if args.use_sgd else args.lr / 100)
     elif args.scheduler == 'Step':
         io.cprint(get_time() + 'Use Step')
         scheduler = StepLR(opt, step_size=40, gamma=0.5)

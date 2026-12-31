@@ -254,7 +254,6 @@ def train(rank):
             total_loss = alpha * (loss_intra1 + loss_intra2 + loss_intra3) + beta * (loss_coarse + loss_fine)
             total_loss.mean().backward()
             optimizer.step()
-            lr_scheduler.step()
 
             train_losses.update(total_loss.item(), batch_size)
             train_intra1_losses.update(loss_intra1.item(), batch_size)
@@ -267,6 +266,8 @@ def train(rank):
             batch_end_time = time.time()
             batch_time = batch_end_time - batch_start_time
             fps = batch_size / batch_time  # Frames per second
+
+        lr_scheduler.step()
 
         # Log batch-level information
         outstr = 'Epoch (%d), Batch(%d/%d), loss: %.6f, intra1 loss: %.6f, intra2 loss: %.6f, ' \

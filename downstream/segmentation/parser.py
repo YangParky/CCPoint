@@ -29,15 +29,15 @@ parser.add_argument('--batch_size', type=int, default=32, metavar='batch_size',
                     help='Size of batch)')
 parser.add_argument('--test_batch_size', type=int, default=16, metavar='batch_size',
                     help='Size of batch)')
-parser.add_argument('--epoch', type=int, default=300, metavar='N', choices=[300, 200, 100],
+parser.add_argument('--epoch', type=int, default=350, metavar='N',
                     help='Number of episode to train ')
 parser.add_argument('--use_sgd', action='store_true',
                     help='Use SGD')
-parser.add_argument('--lr', type=float, default=0.001, metavar='LR',
-                    help='Learning rate (default: 0.001, 0.1 if using sgd)')
+parser.add_argument('--lr', type=float, default=0.003, metavar='LR',
+                    help='Learning rate (default: 0.003, 0.1 if using sgd)')
 parser.add_argument('--momentum', type=float, default=0.9, metavar='M',
                     help='SGD momentum (default: 0.9)')
-parser.add_argument('--scheduler', type=str, default='Cos', metavar='N',
+parser.add_argument('--scheduler', type=str, default='Step', metavar='N',
                     choices=['Cos', 'Step'],
                     help='Scheduler to use, [Cos, Step]')
 parser.add_argument('--seed', type=int, default=1, metavar='S',
